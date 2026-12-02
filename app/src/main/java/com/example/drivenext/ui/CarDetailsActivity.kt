@@ -13,6 +13,7 @@ import com.example.drivenext.databinding.ActivityCarDetailsBinding
 import com.example.drivenext.model.CarItem
 import com.example.drivenext.utils.CarRepository
 import kotlinx.coroutines.launch
+import android.net.Uri
 
 class CarDetailsActivity : AppCompatActivity() {
 
@@ -71,7 +72,15 @@ class CarDetailsActivity : AppCompatActivity() {
                 binding.btnBook.isEnabled = !isBooked
                 binding.btnBook.text = if (isBooked) "Забронирован" else "Забронировать"
 
-                binding.ivCarImage.setImageResource(car.imageResId)
+                if (!car.imageUri.isNullOrBlank()) {
+                    try {
+                        binding.ivCarImage.setImageURI(Uri.parse(car.imageUri))
+                    } catch (_: Exception) {
+                        binding.ivCarImage.setImageResource(car.imageResId)
+                    }
+                } else {
+                    binding.ivCarImage.setImageResource(car.imageResId)
+                }
                 binding.tvCarTitle.text = "${car.brand} ${car.model} ${car.year}"
                 binding.tvAddress.text = car.address
                 binding.tvDescription.text = car.description

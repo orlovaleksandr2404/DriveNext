@@ -41,7 +41,7 @@ class SettingsFragment : Fragment() {
         }
 
         binding.btnConnectCar.setOnClickListener {
-            Toast.makeText(requireContext(), "Экран добавления автомобиля", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(requireContext(), BecomeHostActivity::class.java))
         }
 
         binding.btnTheme.setOnClickListener {
