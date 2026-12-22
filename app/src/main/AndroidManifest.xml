@@ -105,6 +105,28 @@ xmlns:tools="http://schemas.android.com/tools">
         android:name=".ui.BookingDetailsActivity"
         android:exported="false"
         android:screenOrientation="portrait" />
+    <activity
+        android:name=".ui.BecomeHostActivity"
+        android:exported="false"
+        android:screenOrientation="portrait" />
+    <activity
+        android:name=".ui.AddCarStep1Activity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:windowSoftInputMode="adjustResize" />
+    <activity
+        android:name=".ui.AddCarStep2Activity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:windowSoftInputMode="adjustResize" />
+    <activity
+        android:name=".ui.AddCarPhotosActivity"
+        android:exported="false"
+        android:screenOrientation="portrait" />
+    <activity
+        android:name=".ui.AddCarSuccessActivity"
+        android:exported="false"
+        android:screenOrientation="portrait" />
 </application>
 
 </manifest>

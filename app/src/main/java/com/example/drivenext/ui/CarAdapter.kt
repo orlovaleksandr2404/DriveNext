@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.drivenext.databinding.ItemCarBinding
 import com.example.drivenext.model.CarItem
+import android.net.Uri
 
 class CarAdapter(
     private var cars: List<CarItem>,
@@ -28,7 +29,15 @@ class CarAdapter(
             tvCarPrice.text = "${car.pricePerDay}₽ / день"
             tvTransmission.text = "⚙ ${car.transmission}"
             tvFuel.text = "⛽ ${car.fuelType}"
-            ivCarImage.setImageResource(car.imageResId)
+            if (!car.imageUri.isNullOrBlank()) {
+                try {
+                    ivCarImage.setImageURI(Uri.parse(car.imageUri))
+                } catch (_: Exception) {
+                    ivCarImage.setImageResource(car.imageResId)
+                }
+            } else {
+                ivCarImage.setImageResource(car.imageResId)
+            }
 
             btnBook.setOnClickListener { onBookClick(car) }
             btnDetails.setOnClickListener { onDetailsClick(car) }

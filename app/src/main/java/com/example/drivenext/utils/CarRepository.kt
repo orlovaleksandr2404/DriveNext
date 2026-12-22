@@ -6,7 +6,7 @@ import kotlinx.coroutines.delay
 
 object CarRepository {
 
-    private val carsList = listOf(
+    private val carsList = mutableListOf(
         CarItem(
             id = "1",
             brand = "Mercedes-Benz",
@@ -68,6 +68,10 @@ object CarRepository {
             description = "Porsche Panamera оснащена 2,9-литровым битурбированным двигателем V6 мощностью 330 л.с., полным приводом и 8-ступенчатой коробкой PDK."
         )
     )
+
+    fun addCar(car: CarItem) {
+        carsList.add(0, car)
+    }
 
     suspend fun getAvailableCars(): Result<List<CarItem>> {
         delay(700)
